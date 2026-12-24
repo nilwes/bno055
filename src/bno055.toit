@@ -173,9 +173,9 @@ class Driver:
     y := reg_.read-i16-le MAG-DATA-Y-LSB_
     z := reg_.read-i16-le MAG-DATA-Z-LSB_
     // Section 3.6.1.
-    // Magnetic Field Strength in Micro Tesla.
-    // 1 microtesla = 0.01 Gauss.
-    scale := 1 / 100.0
+    // 1 microtesla = 16 LSB.
+    // 1 Gauss = 100 microtesla = 1600 LSB.
+    scale := 1 / 1600.0
     return [ x * scale, y * scale, z * scale]
 
   /**
